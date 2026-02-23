@@ -1,0 +1,44 @@
+import discord
+import os
+from discord.ext import commands
+
+intents = discord.Intents.default()
+intents.members = True
+intents.message_content = True
+bot = commands.Bot("!", intents=intents)
+
+
+
+@bot.event
+async def on_ready():
+    print("BURREGA ON")
+
+@bot.command()
+async def opa(ctx: commands.Context):
+    name = ctx.author.name
+    await ctx.reply(f"olha a benzdedeus ai oia, salve {name}")
+
+@bot.command()
+async def falar(ctx:commands.Context, *,texto):
+    await ctx.send(texto)
+
+@bot.command()
+async def somar(ctx:commands.Context, num1:int, num2:int):
+    resultado = num1 + num2
+    await ctx.reply(f"a soma de {num1} e de {num2} e de {resultado}!")
+
+@bot.event
+async def on_member_join(member):
+    canal = bot.get_channel(1475280967986839733)
+    if canal:
+        await canal.send(f"🔥 Bem-Vindo a ORG CAPRIL, {member.mention}!")
+
+    cargo = discord.utils.get(member.guild.roles, name="MEMBRO CAPRIL")
+
+    if cargo:
+        await member.add_roles(cargo)
+    else:
+        print("Cargo não encontrado")
+
+
+bot.run(os.getenv("MTQ3NDkyNDMwNzYxNTMxODI1Ng.GruBz2.dQr4xWWz-2bRFD5FQ4ABU5AFnUvTt_Z9P51uOU"))
